@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="ISO-8859-1">
+    <title>Contact Registration</title>
+
+<style>
+
+/* Reset styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f0c6fa, #63c4ba);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Container with glass effect */
+.container {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(14px);
+    padding: 40px;
+    border-radius: 15px;
+    width: 100%;
+    max-width: 450px;
+    color: #222222;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.container h1 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+/* Labels */
+label {
+    display: block;
+    margin: 10px 0 5px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Input fields */
+input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.25);
+    color: #181818;
+    transition: 0.3s ease;
+}
+
+input[type="text"]::placeholder {
+    color: rgba(24, 23, 23, 0.8);
+}
+
+input[type="text"]:focus {
+    background: rgba(255, 255, 255, 0.35);
+    box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+    transform: scale(1.02);
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #2ec4b6, #f0c6fa);
+    color: rgb(27, 27, 27);
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #f0c6fa, #2ec4b6);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 154, 60, 0.4);
+}
+
+/* Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+    .container {
+        padding: 25px;
+    }
+
+    .container h1 {
+        font-size: 24px;
+    }
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <h1>Contact Registration</h1>
+        <form id="contactForm" th:action="@{/addcon}" method="post" th:object="${contact}">
+            <label><b>Firstname:</b></label>
+            <input type="text" th:field="*{Firstname}" />
+
+            <label><b>Lastname:</b></label>
+            <input type="text" th:field="*{Lastname}" />
+
+            <label><b>Address:</b></label>
+            <input type="text" th:field="*{Address}" />
+
+            <label><b>Email:</b></label>
+            <input type="text" id="email" th:field="*{Email}" />
+
+            <label><b>Phonenumber:</b></label>
+            <input type="text" id="phonenumber" th:field="*{Phonenumber}" maxlength="10" />
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+	
+    <!-- Internal JavaScript -->
+	<script>
+	    document.getElementById("contactForm").addEventListener("submit", function(event) {
+	        const emailInput = document.getElementById("email").value;
+	        const phoneInput = document.getElementById("phonenumber").value;
+
+	        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+	        const phonePattern = /^\d{10}$/; // 10 digits only
+
+	        let isValid = true;
+
+	        if (!emailPattern.test(emailInput)) {
+	            alert("Please enter a valid email address.");
+	            isValid = false;
+	        }
+
+	        if (!phonePattern.test(phoneInput)) {
+	            alert("Phone number must be exactly 10 digits.");
+	            isValid = false;
+	        }
+
+	        if (!isValid) {
+	            event.preventDefault(); // Stop form submission
+	        }
+	    });
+	</script>
+</body>
+</html>

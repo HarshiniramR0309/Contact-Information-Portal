@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="ISO-8859-1">
+    <title>Contact Update Form</title>
+    <style>
+        /* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+/* Body background */
+body {
+    background: linear-gradient(135deg, #2dbee2, #ff6a88);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Container */
+.container {
+    width: 100%;
+    max-width: 500px;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(14px);
+    padding: 35px 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.7s ease-in-out;
+}
+
+/* Heading */
+h1 {
+    text-align: center;
+    color: #000000;
+    margin-bottom: 25px;
+    font-size: 26px;
+    letter-spacing: 1px;
+}
+
+/* Form layout */
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Labels */
+label {
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #080808;
+    font-size: 14px;
+}
+
+/* Input fields */
+input[type="text"] {
+    padding: 12px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    width: 100%;
+    outline: none;
+    color: rgb(0, 0, 0);
+    background: rgba(255, 255, 255, 0.15);
+    transition: all 0.3s ease;
+}
+
+/* Placeholder color */
+input::placeholder {
+    color: rgba(12, 12, 12, 0.7);
+}
+
+/* Focus effect */
+input:focus {
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 10px rgba(255, 118, 148, 0.5);
+    transform: scale(1.02);
+}
+
+/* Button */
+button {
+    padding: 12px;
+    background: linear-gradient(135deg, #ff6a88, #ff99ac);
+    color: rgb(10, 10, 10);
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Button hover */
+button:hover {
+    background: linear-gradient(135deg, #ff99ac, #ff6a88);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 118, 148, 0.4);
+}
+
+/* Animation for form */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile responsive */
+@media (max-width: 500px) {
+    .container {
+        padding: 25px 18px;
+    }
+    h1 {
+        font-size: 22px;
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Contact Update Form</h1>
+        <form th:action="@{/updatecon}" method="post" th:object="${conobj}">
+            <label><b>Firstname:</b></label>
+            <input type="text" th:field="*{Firstname}" />
+
+            <label><b>Lastname:</b></label>
+            <input type="text" th:field="*{Lastname}" />
+
+            <label><b>Address:</b></label>
+            <input type="text" th:field="*{Address}" />
+
+			<label><b>Email:</b></label>
+			            <input type="text" id="email" th:field="*{Email}" />
+
+			            <label><b>Phonenumber:</b></label>
+			            <input type="text" id="phonenumber" th:field="*{Phonenumber}" maxlength="10" />
+
+			            <button type="submit">Update</button>
+			        </form>
+			    </div>
+				
+			    <!-- Internal JavaScript -->
+				<script>
+				    document.getElementById("contactForm").addEventListener("submit", function(event) {
+				        const emailInput = document.getElementById("email").value;
+				        const phoneInput = document.getElementById("phonenumber").value;
+
+				        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+				        const phonePattern = /^\d{10}$/; // 10 digits only
+
+				        let isValid = true;
+
+				        if (!emailPattern.test(emailInput)) {
+				            alert("Please enter a valid email address.");
+				            isValid = false;
+				        }
+
+				        if (!phonePattern.test(phoneInput)) {
+				            alert("Phone number must be exactly 10 digits.");
+				            isValid = false;
+				        }
+
+				        if (!isValid) {
+				            event.preventDefault(); // Stop form submission
+				        }
+				    });
+				</script>
+			</body>
+			</html>
